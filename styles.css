@@ -1,0 +1,265 @@
+:root{
+  
+  --bg-main:#0f172a;         
+  --bg-surface:#111827;
+  --bg-soft:#1f2937;         
+  --border:#273449;         
+
+
+  --text-main:#e5e7eb;       
+  --text-muted:#9ca3af;       
+
+  
+  --accent:#3b82f6;
+  --accent-hover:#2563eb;
+
+ 
+  --radius:12px;
+  --max-width:1100px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg-main);
+  color:var(--text-main);
+  line-height:1.6;
+}
+
+.container{
+  max-width:var(--max-width);
+  margin:auto;
+  padding:24px;
+}
+
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 24px;
+  background:var(--bg-surface);
+  border-bottom:1px solid var(--border);
+}
+
+.brand{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.logo{font-size:20px}
+.title{
+  font-weight:600;
+  letter-spacing:.3px;
+}
+
+
+.btn{
+  background:var(--accent);
+  color:#ffffff;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  font-weight:500;
+  cursor:pointer;
+}
+.btn:hover{background:var(--accent-hover)}
+
+.btn.ghost{
+  background:transparent;
+  color:var(--text-muted);
+  border:1px solid var(--border);
+}
+.btn.ghost:hover{
+  color:var(--text-main);
+  border-color:var(--accent);
+}
+
+
+.hero h1{
+  margin:0;
+  font-size:26px;
+  font-weight:600;
+}
+.lead{
+  margin:6px 0 16px;
+  color:var(--text-muted);
+}
+
+
+.search-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.search-row input,
+.search-row select{
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  color:var(--text-main);
+  padding:10px 12px;
+  border-radius:8px;
+}
+
+.search-row input::placeholder{
+  color:var(--text-muted);
+}
+
+.chip-row{
+  margin-top:14px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.chip{
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  padding:5px 12px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.chip:hover{
+  color:var(--text-main);
+  border-color:var(--accent);
+}
+
+
+.results-section{margin-top:24px}
+
+.panel-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.grid{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+}
+
+
+.card{
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+
+.card h4{
+  margin:0 0 6px;
+  font-size:16px;
+  font-weight:600;
+}
+.card .meta{
+  font-size:13px;
+  color:var(--text-muted);
+}
+.card .tags{
+  margin-top:8px;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.tag{
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:6px;
+  background:var(--bg-soft);
+  color:var(--text-muted);
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.65);
+
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .15s ease;
+}
+.modal[aria-hidden="false"]{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal-content{
+  background:var(--bg-surface);
+  border-radius:14px;
+  border:1px solid var(--border);
+  padding:20px;
+  max-width:720px;
+  width:100%;
+}
+
+.modal-close{
+  position:absolute;
+  top:26px;
+  right:26px;
+  background:none;
+  border:none;
+  color:var(--text-muted);
+  font-size:18px;
+  cursor:pointer;
+
+.feedback textarea{
+  width:100%;
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  color:var(--text-main);
+  padding:8px;
+  border-radius:8px;
+}
+
+.feedback.hidden{display:none}
+.feedback-row{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:8px;
+}
+
+.feedback-list{
+  margin-top:12px;
+  color:var(--text-muted);
+}
+
+
+.upload-form input,
+.upload-form textarea,
+.upload-form select{
+  width:100%;
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  color:var(--text-main);
+  padding:8px;
+  border-radius:8px;
+}
+
+
+.footer{
+  margin:40px 0;
+  text-align:center;
+  font-size:13px;
+  color:var(--text-muted);
+}
+
+.muted{color:var(--text-muted)}

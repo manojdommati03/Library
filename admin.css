@@ -1,0 +1,36 @@
+.admin-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
+  padding:18px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.admin-container .panel h2{
+  margin-top:0;
+}
+
+.admin-list{
+  max-height:360px;
+  overflow:auto;
+  padding-right:8px;
+}
+
+.admin-list .admin-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px;
+  border-radius:8px;
+  border:1px dashed rgba(255,255,255,.06);
+  margin-bottom:8px;
+}
+
+.admin-list .admin-item button{
+  margin-left:8px;
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FEDF-PS28 — Resource Library</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">📚</div>
+    <div class="title">FEDF-PS28 Library</div>
+  </div>
+  <nav class="top-actions">
+    <a href="admin.html" class="btn ghost">Admin</a>
+    <button id="open-sample" class="btn">Load Sample</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>Search. Learn. Share.</h1>
+    <p class="lead">A curated digital library for students and educators.</p>
+
+    <div class="search-row">
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search by title, author, tag, keyword"
+        aria-label="Search educational resources"
+      >
+
+      <select
+        id="filter-type"
+        aria-label="Filter resources by type"
+      >
+        <option value="all">All Types</option>
+        <option value="textbook">Textbook</option>
+        <option value="paper">Research Paper</option>
+        <option value="guide">Study Guide</option>
+        <option value="slide">Slides</option>
+      </select>
+
+      <select
+        id="sort-by"
+        aria-label="Sort resources"
+      >
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="title">Title A–Z</option>
+      </select>
+
+      <button id="search-btn" class="btn">Search</button>
+    </div>
+
+    <div class="chip-row" id="tag-chips"></div>
+  </section>
+
+  <section class="results-section">
+    <div class="panel-header">
+      <h2>Resources</h2>
+      <div id="results-meta" class="muted"></div>
+    </div>
+    <div id="results-grid" class="grid"></div>
+  </section>
+
+</main>
+
+<!-- Resource Modal -->
+<div id="resource-modal" class="modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <button id="modal-close" class="modal-close" aria-label="Close dialog">✕</button>
+
+    <h3 id="modal-title"></h3>
+    <p id="modal-meta" class="muted"></p>
+    <p id="modal-desc"></p>
+
+    <div class="modal-actions">
+      <a id="modal-download" class="btn">Download</a>
+      <button id="modal-feedback-toggle" class="btn ghost">Give Feedback</button>
+    </div>
+
+    <div id="feedback-form" class="feedback hidden" aria-hidden="true">
+      <label>
+        Rating
+        <select id="feedback-rating" aria-label="Rate this resource">
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★</option>
+          <option value="3">★★★</option>
+          <option value="2">★★</option>
+          <option value="1">★</option>
+        </select>
+      </label>
+
+      <textarea
+        id="feedback-text"
+        rows="3"
+        placeholder="Write your feedback"
+        aria-label="Feedback text"
+      ></textarea>
+
+      <div class="feedback-row">
+        <button id="feedback-send" class="btn">Submit</button>
+        <button id="feedback-cancel" class="btn ghost">Cancel</button>
+      </div>
+    </div>
+
+    <div id="feedback-list" class="feedback-list"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <small>FEDF-PS28 — Client-Side Prototype</small>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

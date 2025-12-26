@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FEDF-PS28 — Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🔧</div>
+    <div class="title">Admin Console</div>
+  </div>
+  <nav>
+    <a href="index.html" class="btn ghost">User View</a>
+  </nav>
+</header>
+
+<main class="container admin-container">
+
+  <section class="panel">
+    <h2>Upload Resource</h2>
+    <form id="upload-form" class="upload-form">
+
+      <label>Title
+        <input id="res-title" required>
+      </label>
+
+      <label>Author
+        <input id="res-author">
+      </label>
+
+      <label>Type
+        <select id="res-type">
+          <option value="textbook">Textbook</option>
+          <option value="paper">Research Paper</option>
+          <option value="guide">Study Guide</option>
+          <option value="slide">Slides</option>
+        </select>
+      </label>
+
+      <label>Tags
+        <input id="res-tags" placeholder="comma,separated,tags">
+      </label>
+
+      <label>Description
+        <textarea id="res-desc" rows="3"></textarea>
+      </label>
+
+      <label>File URL
+        <input id="res-url">
+      </label>
+
+      <div class="upload-actions">
+        <button class="btn">Upload</button>
+        <button type="button" id="clear-all" class="btn ghost">Clear Library</button>
+      </div>
+
+      <div id="admin-msg" class="muted"></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Manage Resources</h2>
+    <div id="admin-resources" class="admin-list"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <small>Admin actions are client-side only</small>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>
